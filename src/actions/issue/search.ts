@@ -1,31 +1,47 @@
 import type { LinearClient } from "@linear/sdk";
-import { escapeXml } from "../../utils";
-import { prompt } from "../../xml-prompt";
 
 export const searchIssues = async (
 	linearClient: LinearClient,
-	...args: unknown[]
+	query: string,
+	options: any
 ) => {
-	const query = args[0] as string;
-	const results = await linearClient.searchIssues(query, { first: 20 });
-	if (results.nodes.length === 0) {
-		console.log(prompt().open("issues").close("issues").toString());
-		return;
+	const filter: any = {};
+	if (options.team) {
+		filter.team = { key: { eq: options.team } };
 	}
-	let xmlBuilder = prompt().open("issues");
-	for (const node of results.nodes) {
-		const issue = node;
-		const desc = issue.description
-			? issue.description.length > 200
-				? `${issue.description.substring(0, 200)}...`
-				: issue.description
-			: "";
-		xmlBuilder = xmlBuilder
-			.open("issue")
-			.tag("identifier", escapeXml(issue.identifier))
-			.tag("title", escapeXml(issue.title))
-			.tag("description", escapeXml(desc))
-			.close("issue");
+	if (options.state) {
+		filter.state = { id: { eq: options.state } };
 	}
-	console.log(xmlBuilder.close("issues").toString());
+	if (options.labels) {
+		filter.labels = { id: { in: options.labels.split(',') } };
+	}
+	const first = parseInt(options.limit || '20');
+	const after = options.after;
+	const results = await linearClient.searchIssues(query, { filter, first, after });
+	const nodes = await Promise.all(results.nodes.map(async (issue) => {
+		const state = await issue.state;
+		const team = await issue.team;
+		return {
+			id: issue.id,
+			identifier: issue.identifier,
+			title: issue.title,
+			description: issue.description,
+			state: {
+				id: state?.id || null,
+				name: state?.name || null,
+			},
+			team: {
+				key: team?.key || null,
+			},
+		};
+	}));
+	const output = {
+		totalCount: results.totalCount || results.nodes.length,
+		nodes,
+		pageInfo: {
+			hasNextPage: results.pageInfo.hasNextPage,
+			endCursor: results.pageInfo.endCursor,
+		},
+	};
+	console.log(JSON.stringify(output, null, 2));
 };

@@ -4,8 +4,11 @@ export const teamList = async (
 	linearClient: LinearClient,
 	..._args: unknown[]
 ) => {
-	const teams = await linearClient.teams();
-	for (const team of teams.nodes) {
-		console.log(`${team.key}: ${team.name}`);
-	}
+	const teamsData = await linearClient.teams();
+	const teams = teamsData.nodes.map(team => ({
+		id: team.id,
+		key: team.key,
+		name: team.name,
+	}));
+	console.log(JSON.stringify(teams, null, 2));
 };
