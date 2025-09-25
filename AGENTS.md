@@ -36,3 +36,9 @@ test("hello world", () => {
 ```
 
 For more information, read the Bun API docs in `node_modules/bun-types/docs/**.md`.
+
+## Agent Consumption Guidelines
+
+This Linear CLI is designed exclusively for consumption by AI agents and automated systems, not for direct human interaction. All command outputs are structured for machine readability, prioritizing parseable formats such as JSON over human-friendly displays. This ensures seamless integration into agent workflows, where every response can be programmatically processed without additional parsing overhead.
+
+When developing, extending, or maintaining this CLI, follow the Bun policies detailed above. These guidelines optimize for agent-driven development, emphasizing performance, simplicity, and compatibility with automated environments. Avoid introducing human-centric features like colored output or interactive prompts unless explicitly required for agent simulation.

@@ -1,6 +1,6 @@
 # Linear CLI
 
-The Linear CLI is a command-line interface tool built with Bun and TypeScript for interacting with the Linear issue tracking platform. It allows users to perform various operations on their Linear workspace directly from the terminal, such as viewing user information and managing teams.
+The Linear CLI is a command-line interface tool built with Bun and TypeScript for interacting with the Linear issue tracking platform. It is designed specifically for consumption by AI agents, not human users. All outputs are structured in a machine-readable format (e.g., JSON) to facilitate easy parsing and processing by agents. Every command produces output catered towards agent consumption, with no human-friendly formatting.
 
 ## Installation
 
