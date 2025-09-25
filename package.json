@@ -1,0 +1,24 @@
+{
+	"name": "linear-cli",
+	"module": "index.ts",
+	"type": "module",
+	"private": true,
+	"scripts": {
+		"build": "bun run clean && bun build src/cli.ts --compile --outfile build/linear && bun run clean",
+		"clean": "find . -name \"*.bun-build\" -type f -delete",
+		"dev": "bun run src/cli.ts",
+		"lint": "biome check --write --unsafe"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^2.2.4",
+		"@types/bun": "latest"
+	},
+	"peerDependencies": {
+		"typescript": "^5"
+	},
+	"dependencies": {
+		"@linear/sdk": "^60.0.0",
+		"commander": "^14.0.1",
+		"dotenv": "^17.2.2"
+	}
+}
