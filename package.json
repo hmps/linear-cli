@@ -4,10 +4,11 @@
 	"type": "module",
 	"private": true,
 	"scripts": {
-		"build": "bun run clean && bun build src/cli.ts --compile --outfile build/linear && bun run clean",
+		"build": "bun build src/cli.ts --compile --outfile build/linear && bun run clean",
 		"clean": "find . -name \"*.bun-build\" -type f -delete",
 		"dev": "bun run src/cli.ts",
-		"lint": "biome check --write --unsafe"
+		"lint": "biome check --write --unsafe",
+		"typecheck": "tsc --noEmit"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "^2.2.4",
