@@ -6,7 +6,7 @@ The Linear CLI is a command-line interface tool built with Bun and TypeScript fo
 
 1. Clone the repository:
    ```
-   git clone <repository-url>
+   git clone git@github.com:hmps/linear-cli.git
    cd linear-cli
    ```
 
@@ -22,7 +22,7 @@ The Linear CLI is a command-line interface tool built with Bun and TypeScript fo
 
 Before using the CLI, ensure you have set the `LINEAR_API_KEY` environment variable with your Linear API key.
 
-We recommend using direnv to manage this environment variable, ensuring it's only set in the directories where it's needed.
+We recommend using [direnv](https://direnv.net/) to manage your environment variables, ensuring LINEAR_API_KEY is only set in the directories where it's needed.
 
 ## Development
 
@@ -48,8 +48,36 @@ We recommend using direnv to manage this environment variable, ensuring it's onl
 
 ## Commands
 
-The current available commands are:
+The available commands are:
 
-- `linear me`: Displays information about the current user, including display name and email.
+- `linear whoami`: Get current user information.
 
-- `linear team list`: Lists all teams in the workspace, showing their key and name.
+- `linear teams`: List teams.
+
+- `linear user list`: List users.
+- `linear user fetch &lt;id&gt;`: Fetch user.
+
+- `linear labels list`: List labels.
+
+- `linear project fetch &lt;key&gt;`: Fetch project.
+
+- `linear comment fetch &lt;id&gt;`: Fetch comment.
+- `linear comment list &lt;issueId&gt;`: List comments.
+- `linear comment create &lt;issueId&gt; &lt;body&gt;`: Create comment.
+- `linear comment update &lt;id&gt; &lt;body&gt;`: Update comment.
+
+- `linear issue relations &lt;id&gt;`: Get issue relations.
+- `linear issue list`: List issues.
+- `linear issue fetch &lt;id&gt;`: Fetch issue.
+- `linear issue search &lt;query&gt;`: Search issues.
+- `linear issue create &lt;title&gt; &lt;description&gt;`: Create issue.
+
+- `linear attachment list &lt;issueId&gt;`: List attachments.
+- `linear attachment upload &lt;issueId&gt; &lt;path&gt;`: Upload attachment.
+
+- `linear team list`: List teams.
+- `linear team fetch &lt;key&gt;`: Fetch team.
+
+- `linear cycle list`: List cycles.
+
+- `linear search issues &lt;query&gt;`: Search issues globally.
