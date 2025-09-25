@@ -71,17 +71,17 @@ export class XmlPrompt {
 		examples: Array<{ input: string; output: string; rating?: "good" | "bad" }>,
 	): this {
 		this.open("examples");
-		examples.forEach((ex) => {
+		for (const ex of examples) {
 			this.example(ex.input, ex.output, ex.rating);
-		});
+		}
 		return this.close("examples");
 	}
 
 	rules(ruleList: string[]): this {
 		this.open("rules");
-		ruleList.forEach((rule) => {
+		for (const rule of ruleList) {
 			this.tag("rule", rule);
-		});
+		}
 		return this.close("rules");
 	}
 
