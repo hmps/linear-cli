@@ -53,8 +53,7 @@ userCmd
 	.command("list")
 	.description("List team members")
 	.option("--team <key>")
-	.action(async (cmd) => {
-		const options = cmd.opts();
+	.action(async (options) => {
 		const linearClient = client();
 		try {
 			await listUsers(linearClient, options);
@@ -104,8 +103,7 @@ labelCmd
 	.command("list")
 	.description("List issue labels")
 	.option("--team <key>")
-	.action(async (cmd) => {
-		const options = cmd.opts();
+	.action(async (options) => {
 		const linearClient = client();
 		try {
 			await listLabels(linearClient, options);
@@ -203,8 +201,7 @@ commentCmd
 	.argument("<issue-id>")
 	.option("--parent <id>")
 	.option("--limit <n>", "50")
-	.action(async (issueId, cmd) => {
-		const options = cmd.opts();
+	.action(async (issueId, options) => {
 		const linearClient = client();
 		try {
 			await listComments(linearClient, issueId, options);
@@ -229,8 +226,7 @@ commentCmd
 	.argument("<issue-id>")
 	.argument("<body>")
 	.option("--parent <id>")
-	.action(async (issueId, body, cmd) => {
-		const options = cmd.opts();
+	.action(async (issueId, body, options) => {
 		const linearClient = client();
 		try {
 			await createComment(linearClient, issueId, body, options);
@@ -282,8 +278,7 @@ issueCmd
 	.option("--type <relation-type>")
 	.option("--limit <n>", "20")
 	.option("--after <cursor>")
-	.action(async (id, cmd) => {
-		const options = cmd.opts();
+	.action(async (id, options) => {
 		const linearClient = client();
 		try {
 			await issueRelations(linearClient, id, options);
@@ -392,8 +387,7 @@ issueCmd
 	.option("--archived")
 	.option("--limit <n>", "20")
 	.option("--after <cursor>")
-	.action(async (cmd) => {
-		const options = cmd.opts();
+	.action(async (options) => {
 		const linearClient = client();
 		try {
 			await listIssues(linearClient, options);
@@ -420,8 +414,7 @@ cycleCmd
 	.option("--team <key>")
 	.option("--active")
 	.option("--limit <n>", "20")
-	.action(async (cmd) => {
-		const options = cmd.opts();
+	.action(async (options) => {
 		const linearClient = client();
 		try {
 			await listCycles(linearClient, options);
@@ -455,8 +448,7 @@ issueCmd
 	.option("--labels <ids>", "Comma-separated label IDs to filter by")
 	.option("--limit <n>", "Number of results to return", "20")
 	.option("--after <cursor>", "Cursor for pagination")
-	.action(async (query, cmd) => {
-		const options = cmd.opts();
+	.action(async (query, options) => {
 		const linearClient = client();
 		try {
 			await searchIssues(linearClient, query, options);
@@ -485,8 +477,7 @@ issueCmd
 	.option("--priority <level>", "Priority level (urgent, high, medium, low)")
 	.option("--labels <ids>", "Comma-separated label IDs")
 	.option("--estimate <points>", "Estimate points")
-	.action(async (title, cmd) => {
-		const options = cmd.opts();
+	.action(async (title, options) => {
 		const linearClient = client();
 		try {
 			await createIssue(linearClient, title, options);
@@ -517,8 +508,7 @@ issueCmd
 	.option("--add-labels <ids>", "Comma-separated label IDs to add")
 	.option("--remove-labels <ids>", "Comma-separated label IDs to remove")
 	.option("--due <date>", "Due date")
-	.action(async (id, cmd) => {
-		const options = cmd.opts();
+	.action(async (id, options) => {
 		const linearClient = client();
 		try {
 			await updateIssue(linearClient, id, options);
