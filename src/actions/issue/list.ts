@@ -6,6 +6,8 @@ export const listIssues = async (
 		team?: string;
 		cycle?: string;
 		project?: string;
+		labels?: string;
+		assignee?: string;
 		archived?: boolean;
 		limit?: string;
 		after?: string;
@@ -15,11 +17,15 @@ export const listIssues = async (
 		team?: { key: { eq: string } };
 		cycle?: { id: { eq: string } };
 		project?: { id: { eq: string } };
+		labels?: { id: { in: string[] } };
+		assignee?: { id: { eq: string } };
 		archived?: boolean;
 	} = {};
 	if (options.team) filter.team = { key: { eq: options.team } };
 	if (options.cycle) filter.cycle = { id: { eq: options.cycle } };
 	if (options.project) filter.project = { id: { eq: options.project } };
+	if (options.labels) filter.labels = { id: { in: options.labels.split(",") } };
+	if (options.assignee) filter.assignee = { id: { eq: options.assignee } };
 	if (options.archived !== undefined) filter.archived = options.archived;
 	const first = parseInt(options.limit || "20", 10);
 	const after = options.after;

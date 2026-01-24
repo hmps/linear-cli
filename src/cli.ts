@@ -384,6 +384,8 @@ issueCmd
 	.option("--team <key>")
 	.option("--cycle <id>")
 	.option("--project <id>")
+	.option("--labels <ids>", "Comma-separated label IDs")
+	.option("--assignee <id>", "Assignee user ID")
 	.option("--archived")
 	.option("--limit <n>", "20")
 	.option("--after <cursor>")
