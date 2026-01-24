@@ -23,6 +23,7 @@ report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
 .envrc
 
 .claude/settings.local.json
+mise.local.toml
 
 # Finder (MacOS) folder config
 .DS_Store
