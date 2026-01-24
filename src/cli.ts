@@ -27,6 +27,7 @@ import { teamList } from "@/actions/team/list";
 import { fetchUser } from "@/actions/user/fetch";
 import { listUsers } from "@/actions/user/list";
 import { me } from "@/actions/user/me";
+import { installSkill } from "@/actions/skill/install";
 import { errorHandler } from "./with-error-handling";
 
 const linearApiKey = process.env.LINEAR_API_KEY;
@@ -46,6 +47,28 @@ const program = new Command().name("linear");
 program.command("whoami").action(withErrorHandling(me));
 
 program.command("teams").action(withErrorHandling(teamList));
+
+program
+	.command("install-skill")
+	.description("Install Linear CLI skill for Claude Code")
+	.option("--overwrite", "Overwrite existing skill")
+	.action(async (options) => {
+		try {
+			await installSkill(options);
+		} catch (error: unknown) {
+			if (error instanceof Error) {
+				console.error(
+					JSON.stringify({ success: false, error: error.message }),
+				);
+			} else {
+				console.error(
+					JSON.stringify({ success: false, error: String(error) }),
+				);
+			}
+			process.exit(1);
+		}
+		process.exit(0);
+	});
 
 const userCmd = program.command("user").description("Manage users");
 
